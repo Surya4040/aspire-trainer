@@ -2,35 +2,35 @@ import { CheckCircle2, Clock, BookOpen, Layers, Terminal, Sparkles, ArrowRight, 
 import Link from "next/link";
 import { Metadata } from 'next';
 import { Button } from "@/components/ui/Button";
+import {
+    COURSE_SEO_MAP,
+    FULL_AREA_SERVED_SCHEMA,
+    buildCourseKeywordsForTamilNadu
+} from "@/lib/seo-metadata";
+
+export async function generateStaticParams() {
+    return Object.keys(COURSE_SEO_MAP).map((slug) => ({ slug }));
+}
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
     const { slug } = await params;
+    const courseMeta = COURSE_SEO_MAP[slug];
     const courseTitle = slug.split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+    const displayTitle = courseMeta?.name || `${courseTitle} Online Course`;
+    const metaDesc = courseMeta
+        ? `${courseMeta.shortDesc} Best online ${courseTitle} course in Tamil Nadu (Coimbatore, Chennai, Madurai, Trichy, Salem, Erode, Tiruppur, Vellore, Tirunelveli) and Bangalore with placement assistance.`
+        : `Best online ${courseTitle} course across Tamil Nadu, Coimbatore, Chennai & Bangalore with browser practice portal, real-world capstone projects, and mentor-led placement reviews.`;
 
     return {
-        title: `${courseTitle} Course in Coimbatore & Online | Aspire Info`,
-        description: `Best online ${courseTitle} course in Coimbatore with browser practice portal, real-world capstone projects, and mentor-led technical placement reviews.`,
+        title: `${displayTitle} in Tamil Nadu, Coimbatore, Chennai & Bangalore | Aspire Info`,
+        description: metaDesc,
         alternates: {
             canonical: `https://www.aspireinfoedu.in/courses/${slug}`,
         },
-        keywords: [
-            `best online course in coimbatore`,
-            `best online course in chennai`,
-            `best online course in bangalore`,
-            `best online courses in bangalore with placement`,
-            `${courseTitle.toLowerCase()} course in coimbatore`,
-            `${courseTitle.toLowerCase()} course in chennai`,
-            `${courseTitle.toLowerCase()} course in bangalore`,
-            `best ${courseTitle.toLowerCase()} training in coimbatore`,
-            `best ${courseTitle.toLowerCase()} training in bangalore`,
-            `${courseTitle.toLowerCase()} online training india`,
-            `software training institute in coimbatore`,
-            `it courses in bangalore with placement`,
-            `job oriented ${courseTitle.toLowerCase()} course with placement`
-        ],
+        keywords: buildCourseKeywordsForTamilNadu(courseTitle),
         openGraph: {
-            title: `${courseTitle} Course in Coimbatore | Aspire Info`,
-            description: `Best online ${courseTitle} training course in Coimbatore with in-browser coding practice IDE and placement support.`,
+            title: `${displayTitle} | Complete Tamil Nadu & Online | Aspire Info`,
+            description: metaDesc,
             url: `https://www.aspireinfoedu.in/courses/${slug}`,
             siteName: "Aspire Info",
             locale: "en_IN",
@@ -40,38 +40,52 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
                     url: "https://www.aspireinfoedu.in/logo.svg",
                     width: 1200,
                     height: 630,
-                    alt: `${courseTitle} Course - Aspire Info Coimbatore`,
+                    alt: `${displayTitle} - Aspire Info Tamil Nadu`,
                 }
             ]
         },
         twitter: {
             card: "summary_large_image",
-            title: `${courseTitle} Course in Coimbatore | Aspire Info`,
-            description: `Hands-on ${courseTitle} course in Coimbatore with cloud IDE practice.`,
+            title: `${displayTitle} in Tamil Nadu | Aspire Info`,
+            description: metaDesc,
             images: ["https://www.aspireinfoedu.in/logo.svg"],
+        },
+        other: {
+            "geo.region": "IN-TN",
+            "geo.placename": "Tamil Nadu, Coimbatore, Chennai, Madurai, Trichy, Salem, Erode, Vellore, Bangalore",
+            "DC.coverage": "Complete Tamil Nadu, Bangalore, India"
         }
     };
 }
 
 export default async function CourseDetailPage({ params }: { params: Promise<{ slug: string }> }) {
     const { slug } = await params;
+    const courseMeta = COURSE_SEO_MAP[slug];
     const courseTitle = slug.split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+    const displayCourseName = courseMeta?.name || `${courseTitle} Online Course`;
 
     const courseSchema = {
         "@context": "https://schema.org",
         "@type": "Course",
-        "name": `${courseTitle} Course in Coimbatore`,
-        "description": `Best online ${courseTitle} course in Coimbatore with in-browser practice IDE, mentor reviews, and job placement assistance.`,
+        "name": `${displayCourseName} in Tamil Nadu, Coimbatore, Chennai & Bangalore`,
+        "description": courseMeta?.shortDesc || `Best online ${courseTitle} course across Tamil Nadu with in-browser practice IDE, mentor reviews, and job placement assistance.`,
         "provider": {
-            "@type": "Organization",
+            "@type": "EducationalOrganization",
             "name": "Aspire Info",
-            "url": "https://www.aspireinfoedu.in"
+            "url": "https://www.aspireinfoedu.in",
+            "telephone": "+918220924040",
+            "email": "aspireinfo.edu@gmail.com"
         },
         "url": `https://www.aspireinfoedu.in/courses/${slug}`,
+        "inLanguage": "en-IN",
+        "educationalCredentialAwarded": "Verified Industry Certification",
+        "teaches": courseMeta?.skills || [courseTitle],
+        "areaServed": FULL_AREA_SERVED_SCHEMA,
         "hasCourseInstance": {
             "@type": "CourseInstance",
-            "courseMode": "Online",
-            "courseWorkload": "PT12W",
+            "courseMode": "online",
+            "inLanguage": "en-IN",
+            "courseWorkload": courseMeta?.duration === "2 Months" ? "PT8W" : "PT12W",
             "instructor": {
                 "@type": "Person",
                 "name": "Senior Engineering Faculty"

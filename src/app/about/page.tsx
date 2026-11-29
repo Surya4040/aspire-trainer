@@ -2,29 +2,26 @@ import { CheckCircle2, Users, Globe, TrendingUp, ShieldCheck, Sparkles, ArrowRig
 import Link from 'next/link';
 import { Button } from "@/components/ui/Button";
 import type { Metadata } from "next";
+import { ONLINE_COURSE_KEYWORDS_TN } from "@/lib/seo-metadata";
 
 export const metadata: Metadata = {
-    title: "About Us | Aspire Info — Training Vendors & Application Development in Coimbatore, Chennai & Bangalore",
-    description: "Learn about Aspire Info. We bridge industry-vetted technical instructors for engineering colleges, craft modern Next.js web applications, and execute high-performance digital marketing search engine strategies across Coimbatore, Chennai, Bangalore, and pan-India.",
+    title: "About Us | Aspire Info — Best Online Courses, Training Vendors & App Dev Across Tamil Nadu & Bangalore",
+    description: "Learn about Aspire Info. Serving all 38 districts of Tamil Nadu (Coimbatore, Chennai, Madurai, Trichy, Salem, Erode, Tiruppur, Vellore, Tirunelveli) and Bangalore with practical online IT courses, engineering college technical trainers, custom Next.js web application development, and SEO.",
     alternates: {
         canonical: "https://www.aspireinfoedu.in/about",
     },
     keywords: [
         "about aspire info",
-        "training vendors in coimbatore",
-        "training vendors in chennai",
-        "training vendors in bangalore",
-        "application development in coimbatore",
-        "application development in bangalore",
-        "digital marketing search engine bangalore chennai",
-        "best online course in coimbatore institute",
-        "best online course in bangalore",
-        "technical faculty staffing bangalore chennai",
-        "it consultancy coimbatore"
+        "aspire info tamil nadu",
+        ...ONLINE_COURSE_KEYWORDS_TN.slice(0, 10),
+        "training vendors in coimbatore chennai bangalore",
+        "training vendors across tamil nadu",
+        "application development in coimbatore chennai bangalore",
+        "digital marketing search engine bangalore chennai"
     ],
     openGraph: {
-        title: "About Us | Aspire Info Coimbatore",
-        description: "Technical training vendors, custom web application development, and digital marketing in Coimbatore and India.",
+        title: "About Us | Aspire Info — Tamil Nadu, Coimbatore, Chennai & Bangalore",
+        description: "Practical online IT certification courses, technical training vendors, custom web application development, and digital marketing across Complete Tamil Nadu & Bangalore.",
         url: "https://www.aspireinfoedu.in/about",
         siteName: "Aspire Info",
         locale: "en_IN",
@@ -34,14 +31,14 @@ export const metadata: Metadata = {
                 url: "https://www.aspireinfoedu.in/logo.svg",
                 width: 1200,
                 height: 630,
-                alt: "About Aspire Info Coimbatore",
+                alt: "About Aspire Info Tamil Nadu",
             }
         ]
     },
     twitter: {
         card: "summary_large_image",
-        title: "About Us | Aspire Info Coimbatore",
-        description: "Technical faculty staffing and web application development firm in Coimbatore.",
+        title: "About Us | Aspire Info Tamil Nadu",
+        description: "Best online IT courses, faculty staffing, and web application development across Complete Tamil Nadu & Bangalore.",
         images: ["https://www.aspireinfoedu.in/logo.svg"],
     }
 };

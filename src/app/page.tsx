@@ -5,51 +5,30 @@ import { DomainShowcase } from "@/components/sections/DomainShowcase";
 import { Features } from "@/components/sections/Features";
 import { CareerOutcomes } from "@/components/sections/CareerOutcomes";
 import { CoursesHighlight } from "@/components/sections/CoursesHighlight";
+import { ONLINE_COURSE_KEYWORDS_TN, buildDistrictKeywords } from "@/lib/seo-metadata";
 
 export const metadata: Metadata = {
-  title: "Aspire Info | Training Vendors, Web Application Development & Best Online Courses in Coimbatore, Chennai & Bangalore",
-  description: "Aspire Info is the premier technical training vendor and application development agency serving Coimbatore, Chennai, and Bangalore. Hire verified faculty for college bootcamps, build high-speed Next.js web applications, run high-ROI digital marketing SEO, and enroll in the best online IT courses.",
+  title: "Aspire Info | Best Online Courses, Training Vendors & Web Application Development Across Tamil Nadu, Coimbatore, Chennai & Bangalore",
+  description: "Aspire Info delivers the best online IT courses across complete Tamil Nadu (Coimbatore, Chennai, Madurai, Trichy, Salem, Erode, Tiruppur, Vellore, Tirunelveli) and Bangalore, plus college/corporate technical training vendors, Next.js application development, and SEO services.",
   alternates: {
     canonical: "https://www.aspireinfoedu.in",
   },
   keywords: [
-    // Coimbatore
-    "best online course in coimbatore",
-    "training vendors in coimbatore",
+    ...ONLINE_COURSE_KEYWORDS_TN,
+    ...buildDistrictKeywords([
+      "training vendors in",
+      "application development in",
+      "best online course in"
+    ]),
     "training ventors in coimbatore",
-    "application development in coimbatore",
-    "web application development in coimbatore",
-    "digital marketing in coimbatore",
     "digital marketing search engine",
-    "seo company in coimbatore",
-    "hire technical trainers in coimbatore",
-    "corporate training vendors in coimbatore",
-
-    // Chennai
-    "training vendors in chennai",
-    "hire technical trainers in chennai",
-    "application development in chennai",
-    "web application development in chennai",
-    "digital marketing in chennai",
-    "best online course in chennai",
-    "best online courses in chennai with placement",
-
-    // Bangalore
-    "training vendors in bangalore",
-    "training vendors in bengaluru",
-    "corporate training vendors in bangalore",
-    "hire technical trainers in bangalore",
-    "application development in bangalore",
-    "web application development in bangalore",
-    "digital marketing agency in bangalore",
-    "best online course in bangalore",
-    "best online courses in bangalore with placement",
-    "software development company in koramangala whitefield bangalore",
-    "it courses in bangalore with placement"
+    "seo company in coimbatore chennai bangalore",
+    "best online course tamil nadu with certificate and placement",
+    "software development company in koramangala whitefield bangalore"
   ],
   openGraph: {
-    title: "Aspire Info | Training Vendors, Web Application Development & Best Online Courses in Coimbatore, Chennai & Bangalore",
-    description: "Aspire Info provides vetted technical faculty staffing for colleges, modern Next.js web application development, digital marketing search engine solutions, and hands-on online IT courses across Coimbatore, Chennai, and Bangalore.",
+    title: "Aspire Info | Best Online Courses, Training Vendors & Application Development in Tamil Nadu & Bangalore",
+    description: "Join job-oriented online courses across all 38 districts of Tamil Nadu, hire vetted technical college/corporate trainers, or build custom Next.js web applications.",
     url: "https://www.aspireinfoedu.in",
     siteName: "Aspire Info",
     locale: "en_IN",
@@ -59,14 +38,14 @@ export const metadata: Metadata = {
         url: "https://www.aspireinfoedu.in/logo.svg",
         width: 1200,
         height: 630,
-        alt: "Aspire Info Coimbatore Chennai Bangalore",
+        alt: "Aspire Info Tamil Nadu Chennai Coimbatore Bangalore",
       }
     ]
   },
   twitter: {
     card: "summary_large_image",
-    title: "Aspire Info | Training Vendors & Application Development Coimbatore, Chennai & Bangalore",
-    description: "Vetted technical instructors, bespoke web application development, and the best online IT courses in Coimbatore, Chennai, Bangalore & pan-India.",
+    title: "Aspire Info | Online IT Courses, Training Vendors & App Dev Across Tamil Nadu",
+    description: "Best online practical IT courses, technical faculty staffing, and custom web application development across Complete Tamil Nadu & Bangalore.",
     images: ["https://www.aspireinfoedu.in/logo.svg"],
   }
 };

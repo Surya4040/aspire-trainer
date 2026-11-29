@@ -1,17 +1,15 @@
 import type { Metadata } from 'next';
 import { SeoLandingPage } from '@/components/sections/SeoLandingPage';
+import { ONLINE_COURSE_KEYWORDS_TN, FULL_AREA_SERVED_SCHEMA } from '@/lib/seo-metadata';
 
 export const metadata: Metadata = {
-  title: "Best Online Course in Coimbatore | Job-Oriented IT Training with Placement | Aspire Info",
-  description: "Looking for the best online course in Coimbatore? Join Aspire Info's live instructor-led MERN Stack, Java Fullstack, Python Fullstack, SDET Automation & AI/ML courses with cloud IDE practice and placement support across Coimbatore, Chennai & Bangalore.",
+  title: "Best Online Course in Coimbatore & Complete Tamil Nadu | IT Training with Placement | Aspire Info",
+  description: "Looking for the best online course in Coimbatore or anywhere in Tamil Nadu? Join Aspire Info's live instructor-led MERN Stack, Java Fullstack, Python Fullstack, SDET Automation & AI/ML courses with cloud IDE practice and placement support across all 38 districts of Tamil Nadu, Chennai & Bangalore.",
   alternates: {
     canonical: "https://www.aspireinfoedu.in/best-online-course-coimbatore",
   },
   keywords: [
-    "best online course in coimbatore",
-    "best online courses in coimbatore",
-    "best online course in chennai",
-    "best online course in bangalore",
+    ...ONLINE_COURSE_KEYWORDS_TN,
     "software courses in coimbatore with placement",
     "mern stack training in coimbatore",
     "java fullstack training in coimbatore",
@@ -19,13 +17,13 @@ export const metadata: Metadata = {
     "sdet automation testing course coimbatore"
   ],
   openGraph: {
-    title: "Best Online Course in Coimbatore | Aspire Info",
-    description: "Practical IT courses in Coimbatore with interactive browser Cloud IDE practice and mock technical interviews.",
+    title: "Best Online Course in Coimbatore & Tamil Nadu | Aspire Info",
+    description: "Practical online IT courses across Coimbatore, Chennai, Madurai, Trichy, Salem, Erode, Tirunelveli & Bangalore with interactive browser Cloud IDE practice.",
     url: "https://www.aspireinfoedu.in/best-online-course-coimbatore",
     siteName: "Aspire Info",
     locale: "en_IN",
     type: "website",
-    images: [{ url: "https://www.aspireinfoedu.in/logo.svg", width: 1200, height: 630, alt: "Best Online Course in Coimbatore" }]
+    images: [{ url: "https://www.aspireinfoedu.in/logo.svg", width: 1200, height: 630, alt: "Best Online Course in Coimbatore & Tamil Nadu" }]
   }
 };
 
@@ -35,15 +33,20 @@ export default function BestOnlineCourseCoimbatorePage() {
     "@graph": [
       {
         "@type": "Course",
-        "name": "Best Online IT & Software Certification Courses in Coimbatore",
-        "description": "3-month project-driven online training in MERN Stack, Java Fullstack, Python Fullstack, SDET & Playwright Automation with Cloud IDE practice.",
+        "name": "Best Online IT & Software Certification Courses in Coimbatore & Complete Tamil Nadu",
+        "description": "3-month project-driven online training in MERN Stack, Java Fullstack, Python Fullstack, SDET & Playwright Automation with Cloud IDE practice across all 38 districts of Tamil Nadu and Bangalore.",
         "provider": {
-          "@type": "Organization",
+          "@type": "EducationalOrganization",
           "name": "Aspire Info",
           "url": "https://www.aspireinfoedu.in",
           "telephone": "+918220924040"
         },
-        "areaServed": ["Coimbatore", "Chennai", "Bangalore", "Tamil Nadu", "India"]
+        "hasCourseInstance": {
+          "@type": "CourseInstance",
+          "courseMode": "online",
+          "inLanguage": "en-IN"
+        },
+        "areaServed": FULL_AREA_SERVED_SCHEMA
       },
       {
         "@type": "FAQPage",

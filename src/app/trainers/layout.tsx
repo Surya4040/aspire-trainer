@@ -1,60 +1,36 @@
 import type { Metadata } from "next";
+import { FULL_AREA_SERVED_SCHEMA, buildDistrictKeywords } from "@/lib/seo-metadata";
 
 export const metadata: Metadata = {
-  title: "Training Vendors in Coimbatore, Chennai & Bangalore | Hire Technical Trainers & College Faculty | Aspire Info",
-  description: "Leading technical training vendors in Coimbatore, Chennai, and Bangalore. Deploy industry-vetted faculty across 24+ technical domains for engineering college bootcamps, workshops, placement training, and corporate workforce upskilling in 48-72 hours.",
+  title: "Training Vendors in Tamil Nadu, Coimbatore, Chennai & Bangalore | Hire Technical Trainers | Aspire Info",
+  description: "Leading technical training vendor across complete Tamil Nadu (Coimbatore, Chennai, Madurai, Trichy, Salem, Erode, Tiruppur, Vellore, Tirunelveli, Thanjavur & all 38 districts) and Bangalore. Deploy verified IT faculty for engineering college bootcamps, FDPs & corporate training in 48-72 hours.",
   alternates: {
     canonical: "https://www.aspireinfoedu.in/trainers",
   },
   keywords: [
-    // Coimbatore
-    "training vendors in coimbatore",
+    ...buildDistrictKeywords([
+      "training vendors in",
+      "college placement trainers in",
+      "hire technical trainers in",
+      "corporate training vendors in"
+    ]),
+    "training vendors in tamil nadu",
+    "engineering college placement training vendors tamilnadu",
     "training ventors in coimbatore",
-    "corporate training vendors in coimbatore",
-    "technical training vendors in coimbatore",
-    "college placement training vendors in coimbatore",
-    "hire technical trainers in coimbatore",
-    "engineering college placement trainers coimbatore",
-    "technical faculty recruitment coimbatore",
-    "it corporate trainers coimbatore gandhipuram peelamedu",
-
-    // Chennai
-    "training vendors in chennai",
-    "corporate training vendors in chennai",
-    "technical training vendors in chennai",
-    "hire technical trainers in chennai",
-    "college placement trainers in chennai",
-    "engineering college placement bootcamps chennai",
-    "technical faculty staffing chennai",
-    "it corporate trainers in omr guindy chennai",
-    "corporate training companies in chennai",
-
-    // Bangalore / Bengaluru
-    "training vendors in bangalore",
-    "training vendors in bengaluru",
     "corporate training vendors in bangalore",
-    "technical training vendors in bangalore",
-    "hire technical trainers in bangalore",
-    "corporate it trainers in bangalore",
-    "technical faculty staffing bangalore",
-    "engineering college placement trainers bangalore",
+    "training vendors in bengaluru",
+    "it corporate trainers in omr guindy chennai",
     "placement bootcamp trainers whitefield koramangala electronic city",
-    "it corporate training companies in bangalore",
-
-    // Pan-India & Specialized
-    "full stack trainers coimbatore",
-    "mern stack trainer chennai bangalore",
-    "java fullstack trainer bangalore",
-    "python trainer chennai",
-    "sdet automation trainer bangalore",
-    "cloud devops trainer bangalore chennai",
-    "placement bootcamp trainers tamil nadu",
-    "technical faculty staffing india",
-    "hire trainers bangalore chennai hyderabad"
+    "full stack trainers tamil nadu",
+    "mern stack trainer chennai bangalore coimbatore",
+    "java fullstack trainer tamil nadu bangalore",
+    "sdet automation trainer bangalore chennai",
+    "cloud devops trainer tamil nadu",
+    "technical faculty staffing india"
   ],
   openGraph: {
-    title: "Training Vendors in Coimbatore, Chennai & Bangalore | Hire Technical Faculty | Aspire Info",
-    description: "Deploy industry-vetted technical faculty for engineering college placement bootcamps and corporate workforce training across Coimbatore, Chennai, Bangalore, and pan-India.",
+    title: "Training Vendors Across Tamil Nadu, Chennai & Bangalore | Hire Technical Faculty | Aspire Info",
+    description: "Deploy industry-vetted technical faculty for engineering college placement bootcamps and corporate workforce training across all 38 Tamil Nadu districts, Chennai & Bangalore.",
     url: "https://www.aspireinfoedu.in/trainers",
     siteName: "Aspire Info",
     locale: "en_IN",
@@ -64,15 +40,20 @@ export const metadata: Metadata = {
         url: "https://www.aspireinfoedu.in/logo.svg",
         width: 1200,
         height: 630,
-        alt: "Hire Technical Trainers - Aspire Info Coimbatore Chennai Bangalore",
+        alt: "Hire Technical Trainers - Aspire Info Tamil Nadu & Bangalore",
       }
     ]
   },
   twitter: {
     card: "summary_large_image",
-    title: "Training Vendors in Coimbatore, Chennai & Bangalore | Hire Technical Trainers",
-    description: "Industry-vetted technical faculty for engineering colleges and corporate enterprises across Coimbatore, Chennai, Bangalore & India.",
+    title: "Training Vendors in Tamil Nadu, Coimbatore, Chennai & Bangalore | Aspire Info",
+    description: "Industry-vetted technical faculty for engineering colleges and corporate enterprises across Complete Tamil Nadu & Bangalore.",
     images: ["https://www.aspireinfoedu.in/logo.svg"],
+  },
+  other: {
+    "geo.region": "IN-TN",
+    "geo.placename": "Tamil Nadu, Coimbatore, Chennai, Madurai, Trichy, Salem, Bangalore",
+    "DC.coverage": "Complete Tamil Nadu (38 Districts), Bangalore, India"
   }
 };
 
@@ -85,7 +66,7 @@ export default function TrainersLayout({
     "@context": "https://schema.org",
     "@type": "Service",
     "@id": "https://www.aspireinfoedu.in/trainers#service",
-    "name": "Technical Faculty Staffing & Corporate Training Vendors in Coimbatore, Chennai & Bangalore",
+    "name": "Technical Faculty Staffing & Corporate Training Vendors in Tamil Nadu, Coimbatore, Chennai & Bangalore",
     "provider": {
       "@type": "LocalBusiness",
       "name": "Aspire Info",
@@ -100,20 +81,8 @@ export default function TrainersLayout({
       }
     },
     "serviceType": "Technical Training & Faculty Staffing",
-    "description": "On-demand technical faculty and corporate training vendors for engineering college bootcamps, student placement preparation, and workforce enterprise upskilling across Coimbatore, Chennai, Bangalore, Tamil Nadu, Karnataka, and pan-India.",
-    "areaServed": [
-      { "@type": "City", "name": "Coimbatore" },
-      { "@type": "City", "name": "Chennai" },
-      { "@type": "AdministrativeArea", "name": "OMR, Guindy, Velachery, Sholinganallur, Chennai" },
-      { "@type": "City", "name": "Bengaluru" },
-      { "@type": "City", "name": "Bangalore" },
-      { "@type": "AdministrativeArea", "name": "Whitefield, Electronic City, Koramangala, HSR Layout, Manyata Tech Park, Bangalore" },
-      { "@type": "City", "name": "Tiruppur" },
-      { "@type": "City", "name": "Erode" },
-      { "@type": "City", "name": "Salem" },
-      { "@type": "City", "name": "Hyderabad" },
-      { "@type": "Country", "name": "India" }
-    ],
+    "description": "On-demand technical faculty and corporate training vendors for engineering college bootcamps, student placement preparation, and workforce enterprise upskilling across all 38 districts of Tamil Nadu, Bangalore, and pan-India.",
+    "areaServed": FULL_AREA_SERVED_SCHEMA,
     "offers": {
       "@type": "Offer",
       "price": "Contact for quote",

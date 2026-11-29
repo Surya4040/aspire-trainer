@@ -1,63 +1,70 @@
 import type { Metadata } from "next";
 import { Hero } from "@/components/sections/Hero";
-import { CoreServices } from "@/components/sections/CoreServices";
-import { DomainShowcase } from "@/components/sections/DomainShowcase";
+import { CollegeTrainingSection } from "@/components/sections/CollegeTrainingSection";
 import { Features } from "@/components/sections/Features";
 import { CareerOutcomes } from "@/components/sections/CareerOutcomes";
+import { TrainerServicesSection } from "@/components/sections/TrainerServicesSection";
+import { AppDevelopmentSection } from "@/components/sections/AppDevelopmentSection";
 import { CoursesHighlight } from "@/components/sections/CoursesHighlight";
-import { ONLINE_COURSE_KEYWORDS_TN, buildDistrictKeywords } from "@/lib/seo-metadata";
 
 export const metadata: Metadata = {
-  title: "Aspire Info | Best Online Courses, Training Vendors & Web Application Development Across Tamil Nadu, Coimbatore, Chennai & Bangalore",
-  description: "Aspire Info delivers the best online IT courses across complete Tamil Nadu (Coimbatore, Chennai, Madurai, Trichy, Salem, Erode, Tiruppur, Vellore, Tirunelveli) and Bangalore, plus college/corporate technical training vendors, Next.js application development, and SEO services.",
+  title: {
+    absolute: "Aspire Info | College Technical Training & Trainer Services",
+  },
+  description:
+    "Aspire Info provides college-based technical training, Java Full Stack, AI, Generative AI, Python workshops and technical trainer services for educational institutions.",
   alternates: {
     canonical: "https://www.aspireinfoedu.in",
   },
   keywords: [
-    ...ONLINE_COURSE_KEYWORDS_TN,
-    ...buildDistrictKeywords([
-      "training vendors in",
-      "application development in",
-      "best online course in"
-    ]),
-    "training ventors in coimbatore",
-    "digital marketing search engine",
-    "seo company in coimbatore chennai bangalore",
-    "best online course tamil nadu with certificate and placement",
-    "software development company in koramangala whitefield bangalore"
+    "college technical training",
+    "technical training for engineering colleges",
+    "java full stack training for colleges",
+    "ai and generative ai workshops",
+    "technical trainer services",
+    "technical trainers for colleges",
+    "industry-oriented student training",
+    "arts and science college skill development",
+    "30-hour 40-hour college technical training",
+    "application development services",
+    "online technical courses tamil nadu",
+    "training vendors in coimbatore chennai bangalore",
   ],
   openGraph: {
-    title: "Aspire Info | Best Online Courses, Training Vendors & Application Development in Tamil Nadu & Bangalore",
-    description: "Join job-oriented online courses across all 38 districts of Tamil Nadu, hire vetted technical college/corporate trainers, or build custom Next.js web applications.",
+    title: "Aspire Info | College Technical Training & Trainer Services",
+    description:
+      "Aspire Info partners with educational institutions to deliver practical technical training, hands-on workshops, technical trainer sourcing, custom applications, and online courses.",
     url: "https://www.aspireinfoedu.in",
     siteName: "Aspire Info",
     locale: "en_IN",
     type: "website",
     images: [
       {
-        url: "https://www.aspireinfoedu.in/logo.svg",
-        width: 1200,
-        height: 630,
-        alt: "Aspire Info Tamil Nadu Chennai Coimbatore Bangalore",
-      }
-    ]
+        url: "https://www.aspireinfoedu.in/icon-512x512.png",
+        width: 512,
+        height: 512,
+        alt: "Aspire Info - College Technical Training & Trainer Services",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Aspire Info | Online IT Courses, Training Vendors & App Dev Across Tamil Nadu",
-    description: "Best online practical IT courses, technical faculty staffing, and custom web application development across Complete Tamil Nadu & Bangalore.",
-    images: ["https://www.aspireinfoedu.in/logo.svg"],
-  }
+    title: "Aspire Info | College Technical Training & Trainer Services",
+    description:
+      "College-based technical training, Java Full Stack, AI, Generative AI, Python workshops and technical trainer services.",
+    images: ["https://www.aspireinfoedu.in/icon-512x512.png"],
+  },
 };
 
 export default function Home() {
   return (
     <>
       <Hero />
-      <CoreServices />
-      <DomainShowcase />
+      <CollegeTrainingSection />
       <Features />
       <CareerOutcomes />
+      <TrainerServicesSection />
+      <AppDevelopmentSection />
       <CoursesHighlight />
     </>
   );

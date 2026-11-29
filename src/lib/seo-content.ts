@@ -47,7 +47,7 @@ export const blogArticles: BlogArticle[] = [
       "application development in bangalore",
       "software development company gandhipuram peelamedu saravanampatti"
     ],
-    excerpt: "How growing businesses across Coimbatore, Chennai, and Bangalore build fast Next.js web applications, SaaS dashboards, and 95+ PageSpeed customer portals.",
+    excerpt: "How growing businesses across Coimbatore, Chennai, and Bangalore build fast Next.js web applications, SaaS dashboards, and modern customer portals.",
     intro: "Businesses in Coimbatore—spanning manufacturing exporters in Peelamedu, IT startups in Saravanampatti, healthcare clinics in RS Puram, and commercial hubs in Gandhipuram—are rapidly replacing slow template websites with bespoke full-stack web applications.",
     sections: [
       {
@@ -57,7 +57,7 @@ export const blogArticles: BlogArticle[] = [
           "Custom web application development with Next.js App Router, React, TypeScript, and serverless APIs eliminates legacy bloat while delivering enterprise security, role-based portals, and clean technical SEO."
         ],
         bullets: [
-          "95+ Google Core Web Vitals & PageSpeed performance out of the box",
+          "Google Core Web Vitals & mobile-first performance optimization",
           "Custom business workflows: customer dashboards, bookings, quotes, and CRM sync",
           "Payment gateway automation using Razorpay or Stripe with instant webhooks",
           "Clean server-rendered HTML markup built to rank in Google local search"
@@ -84,7 +84,7 @@ export const blogArticles: BlogArticle[] = [
       },
       {
         question: "Does Aspire Info optimize applications for Google search engine ranking?",
-        answer: "Yes. Every application includes clean semantic markup, XML sitemaps, structured Schema.org JSON-LD data, and Core Web Vitals optimization targeting 95+ PageSpeed scores."
+        answer: "Yes. Every application includes clean semantic markup, XML sitemaps, structured Schema.org JSON-LD data, and Core Web Vitals performance optimization."
       }
     ],
     primaryCta: { label: "Explore Application Development Services", href: "/web-services" },
@@ -109,36 +109,36 @@ export const blogArticles: BlogArticle[] = [
       "hire technical trainers in chennai",
       "college placement bootcamps tamil nadu karnataka"
     ],
-    excerpt: "An inside look at faculty vetting, lab curriculum alignment, and rapid 48-72 hour trainer deployment for engineering colleges and enterprises.",
-    intro: "Placement directors and corporate learning leaders across Coimbatore, Chennai, and Bangalore face a recurring bottleneck: finding practicing engineers who can teach production stacks—MERN, Java Spring Boot, Python, SDET Automation, Cloud, and AI—inside real campus or enterprise schedules.",
+    excerpt: "An inside look at faculty matching, lab curriculum alignment, and structured trainer deployment for engineering colleges and enterprises.",
+    intro: "Academic coordinators and corporate learning leaders across Coimbatore, Chennai, and Bangalore face a recurring bottleneck: finding practicing engineers who can teach production stacks—Java Full Stack, Python, MERN, MEAN, AI, Generative AI, and QA Automation—inside real campus or enterprise schedules.",
     sections: [
       {
-        heading: "5 Criteria When Evaluating Technical Training Vendors",
+        heading: "Key Criteria When Evaluating Technical Training Vendors",
         paragraphs: [
-          "Slide-only lectures rarely survive product-company technical rounds. Top engineering institutions across Peelamedu, OMR Chennai, and Electronic City Bangalore verify vendors on hands-on lab execution before onboarding.",
+          "Slide-only lectures rarely build confident developers. Top engineering institutions across Peelamedu, OMR Chennai, and Electronic City Bangalore verify vendors on hands-on lab execution before onboarding.",
         ],
         bullets: [
-          "Live coding ratio: Minimum 70% hands-on IDE building vs. 30% concept walkthroughs",
-          "Verified mentor profiles across 24+ current frameworks (Java, MERN, Python, Playwright, AWS)",
-          "Fast shortlist turnaround: Ready faculty profiles within 48 to 72 hours",
-          "Continuous assessment metrics: GitHub project commits, mock technical interviews, and aptitude readiness"
+          "Live coding sessions prioritized over slide-heavy theory",
+          "Experienced practitioners across Java Full Stack, Python, Web Dev, MERN/MEAN, AI, GenAI & Software Testing",
+          "Subject-specific trainer matching aligned to institutional batch timelines",
+          "Structured coding exercises, real-time assignments, and guided mini-projects"
         ]
       },
       {
-        heading: "Campus Bootcamps vs. Corporate Workforce Upskilling",
+        heading: "College Workshops vs. Corporate Workforce Upskilling",
         paragraphs: [
-          "In Coimbatore engineering campuses, multi-week placement bootcamps bridge academic syllabi and Day-1 hiring tests. Meanwhile, enterprises in Chennai (OMR, Guindy) and Bangalore (Whitefield, Koramangala, Manyata Tech Park) deploy lateral upskilling cohorts to transition QA teams into SDET automation or backend teams into cloud-native microservices."
+          "In Coimbatore engineering and arts campuses, 30-hour, 40-hour, and semester-based programs bridge academic syllabi and applied engineering work. Meanwhile, enterprises in Chennai (OMR, Guindy) and Bangalore (Whitefield, Koramangala, Manyata Tech Park) run targeted upskilling batches for software engineering and QA teams."
         ]
       }
     ],
     faqs: [
       {
-        question: "How fast can Aspire Info deploy technical trainers in Coimbatore, Chennai, or Bangalore?",
-        answer: "Aspire Info provides shortlisted, technically vetted faculty profiles within 48 to 72 hours for campus bootcamps, faculty development programs, and corporate cohorts."
+        question: "How does Aspire Info support colleges and corporates with technical trainers?",
+        answer: "Aspire Info sources and deploys subject-specific trainers tailored to your college or organization requirements for workshops, semester programs, and corporate cohorts."
       },
       {
         question: "Which technical stacks do your trainers cover?",
-        answer: "Our 120+ vetted trainer roster covers MERN Stack, Java Spring Boot, Python Django/FastAPI, SDET & Playwright Automation, Cloud/DevOps, Data Structures, and AI/ML."
+        answer: "Our trainers cover Java Full Stack, Python, Web Development, MERN Stack, MEAN Stack, Artificial Intelligence, Generative AI, and Software Testing & Automation."
       }
     ],
     primaryCta: { label: "Hire Technical Trainers", href: "/trainers" },

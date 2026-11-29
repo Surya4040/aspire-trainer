@@ -3,7 +3,7 @@ import { SeoLandingPage } from '@/components/sections/SeoLandingPage';
 
 export const metadata: Metadata = {
   title: "Training Vendors in Chennai & Bangalore | Corporate & College Technical Trainers | Aspire Info",
-  description: "Trusted technical training vendor serving Chennai (OMR, Guindy, Velachery) and Bangalore (Whitefield, Electronic City, Koramangala, HSR Layout). Hire vetted IT trainers for bootcamps & corporate upskilling in 48-72h.",
+  description: "Technical trainer services serving Chennai (OMR, Guindy, Velachery) and Bangalore (Whitefield, Electronic City, Koramangala, HSR Layout) across Java Full Stack, Python, MERN/MEAN, AI, Generative AI, and Software Testing.",
   alternates: {
     canonical: "https://www.aspireinfoedu.in/training-vendors-chennai-bangalore",
   },
@@ -15,16 +15,16 @@ export const metadata: Metadata = {
     "corporate training vendors in chennai",
     "hire technical trainers in chennai",
     "hire technical trainers in bangalore",
-    "it corporate trainers in omr guindy whitefield electronic city"
+    "technical trainer services omr guindy whitefield electronic city"
   ],
   openGraph: {
     title: "Training Vendors in Chennai & Bangalore | Aspire Info",
-    description: "Deploy vetted technical faculty across Chennai OMR/Guindy and Bangalore Whitefield/Electronic City/Koramangala.",
+    description: "Subject-specific technical trainer sourcing across Chennai OMR/Guindy and Bangalore Whitefield/Electronic City/Koramangala.",
     url: "https://www.aspireinfoedu.in/training-vendors-chennai-bangalore",
     siteName: "Aspire Info",
     locale: "en_IN",
     type: "website",
-    images: [{ url: "https://www.aspireinfoedu.in/logo.svg", width: 1200, height: 630, alt: "Training Vendors in Chennai and Bangalore" }]
+    images: [{ url: "https://www.aspireinfoedu.in/icon-512x512.png", width: 512, height: 512, alt: "Training Vendors in Chennai and Bangalore" }]
   }
 };
 
@@ -36,7 +36,7 @@ export default function TrainingVendorsChennaiBangalorePage() {
         "@type": "Service",
         "name": "Technical Training Vendors in Chennai & Bangalore",
         "provider": {
-          "@type": "LocalBusiness",
+          "@type": "EducationalOrganization",
           "name": "Aspire Info",
           "url": "https://www.aspireinfoedu.in",
           "telephone": "+918220924040",
@@ -46,7 +46,7 @@ export default function TrainingVendorsChennaiBangalorePage() {
           "Chennai", "OMR", "Guindy", "Velachery", "Sholinganallur",
           "Bangalore", "Bengaluru", "Whitefield", "Electronic City", "Koramangala", "HSR Layout", "Manyata Tech Park"
         ],
-        "description": "On-demand technical faculty and corporate IT trainers in Chennai and Bangalore."
+        "description": "Subject-specific technical trainer services and college workshops across Chennai and Bangalore."
       },
       {
         "@type": "FAQPage",
@@ -56,7 +56,7 @@ export default function TrainingVendorsChennaiBangalorePage() {
             "name": "Does Aspire Info provide corporate IT training vendors in Bangalore and Chennai?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Aspire Info supplies practicing engineering instructors for corporate teams and engineering colleges across Bangalore (Whitefield, Electronic City, Koramangala) and Chennai (OMR, Guindy, Sriperumbudur)."
+              "text": "Yes. Aspire Info supplies practicing technical trainers for corporate teams, training institutes, and colleges across Bangalore (Whitefield, Electronic City, Koramangala) and Chennai (OMR, Guindy, Tambaram)."
             }
           },
           {
@@ -64,7 +64,7 @@ export default function TrainingVendorsChennaiBangalorePage() {
             "name": "Which tech stacks are available for Chennai and Bangalore training batches?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Java Microservices, MERN/Next.js, Python Fullstack, Playwright & Selenium SDET Automation, AWS/Kubernetes DevOps, DSA, and Enterprise AI/ML."
+              "text": "Java Full Stack, Python, Web Development, MERN & MEAN Stack, Artificial Intelligence, Generative AI, and Software Testing & Automation."
             }
           }
         ]
@@ -74,54 +74,54 @@ export default function TrainingVendorsChennaiBangalorePage() {
 
   return (
     <SeoLandingPage
-      badge="Chennai & Bangalore Staffing"
+      badge="Chennai & Bangalore Services"
       h1Top="Training Vendors In"
       h1Highlight="Chennai & Bangalore."
-      subtitle="Enterprise L&D teams and engineering institutions across OMR Chennai and Bangalore tech corridors rely on Aspire Info for rapid 48-72h deployment of practicing full-stack, QA, Cloud, and AI trainers."
-      overviewTitle="Scaling Technical Faculty Across South India's Premier Tech Hubs"
+      subtitle="Colleges, training institutes, and corporate L&D teams across Chennai and Bangalore rely on Aspire Info for subject-specific technical trainers and practical workshops."
+      overviewTitle="Practical Technical Faculty Across South India's Tech Hubs"
       overviewParagraphs={[
-        "Technology parks in Chennai (OMR, Siruseri, Guindy, Velachery) and Bangalore (Whitefield, Electronic City, Koramangala, HSR Layout, Manyata Tech Park) demand instructors who ship real production software—not obsolete textbook material.",
-        "Aspire Info rigorously evaluates every faculty member across code architecture, debugging depth, and live workshop communication before deploying them for lateral onboarding, campus placement bootcamps, or corporate upskilling sprints."
+        "Institutions and tech teams in Chennai (OMR, Siruseri, Guindy, Velachery) and Bangalore (Whitefield, Electronic City, Koramangala, HSR Layout, Manyata Tech Park) value trainers who combine production awareness with structured live coding instruction.",
+        "Aspire Info matches technical trainers across full-stack engineering, Python, AI, Generative AI, and software testing for both short-term workshops and extended training engagements."
       ]}
       serviceHighlights={[
         {
-          title: "Enterprise Lateral & Campus-to-Corporate Onboarding",
-          desc: "Turn fresh engineering hires in Bangalore and Chennai IT parks into billable production engineers within weeks.",
+          title: "Corporate Onboarding & Tech Upskilling",
+          desc: "Practical technical trainer deployment aligned with internal software engineering frameworks.",
           points: [
-            "Java Spring Boot Microservices & React/Next.js",
-            "Python FastAPI/Django & Cloud-native APIs",
-            "Automated grading rubrics & code quality reviews"
+            "Java Full Stack, Spring Boot, React & Angular",
+            "Python, MERN Stack & MEAN Stack",
+            "Online live or onsite corporate classroom delivery"
           ]
         },
         {
-          title: "SDET & QA Automation Transformation",
-          desc: "Upskill manual QA analysts into full-stack test automation engineers writing resilient CI/CD frameworks.",
+          title: "Software Testing & Automation Trainers",
+          desc: "Hands-on trainers helping QA analysts adopt reliable automated testing frameworks.",
           points: [
-            "Playwright with TypeScript & parallel reporting",
-            "Selenium WebDriver, Java, RestAssured & CI/CD",
-            "Real enterprise web app automation labs"
+            "Selenium WebDriver with Java or Python",
+            "Playwright end-to-end testing in TypeScript",
+            "REST API & framework labs"
           ]
         },
         {
-          title: "Chennai & Bangalore Engineering College Bootcamps",
-          desc: "Partner with placement officers for intensive 1-week to full-semester product-company preparation.",
+          title: "College Workshops & Semester Programs",
+          desc: "Academic collaborations for 1-day, 3-day, 5-day, 30-hour, and 40-hour student batches.",
           points: [
-            "DSA mastery tailored for Tier-1 SaaS & IT interviews",
-            "System design primers & mock technical panels",
-            "Offline on-campus or synchronized hybrid batches"
+            "Live coding sessions & real-time assignments",
+            "Mini-project implementation support",
+            "Customizable college syllabus integration"
           ]
         },
         {
-          title: "Cloud, DevOps & Applied AI Sprints",
-          desc: "Modernize architecture teams with hands-on infrastructure-as-code and production LLM integration.",
+          title: "Artificial Intelligence & Generative AI",
+          desc: "Guided workshops exploring LLM concepts, prompt engineering, machine learning foundations, and AI tools.",
           points: [
-            "AWS, Docker, Kubernetes & GitHub Actions pipelines",
-            "Applied Python, Scikit-learn & enterprise RAG",
-            "Customized lab workbooks matched to internal tooling"
+            "AI & Machine Learning introduction",
+            "Generative AI productivity tools",
+            "Practical workshop mini-projects"
           ]
         }
       ]}
-      serviceAreasTitle="Active Deployment Zones in Chennai & Bangalore"
+      serviceAreasTitle="Active Zones in Chennai & Bangalore"
       serviceAreas={[
         "OMR Chennai", "Guindy", "Velachery", "Sholinganallur", "Siruseri IT Park", "Tambaram",
         "Whitefield", "Electronic City", "Koramangala", "HSR Layout", "Indiranagar", "Manyata Tech Park", "Bellandur"
@@ -129,15 +129,15 @@ export default function TrainingVendorsChennaiBangalorePage() {
       faqs={[
         {
           question: "Does Aspire Info provide corporate IT training vendors in Bangalore and Chennai?",
-          answer: "Yes. Aspire Info supplies practicing engineering instructors for corporate teams and engineering colleges across Bangalore (Whitefield, Electronic City, Koramangala) and Chennai (OMR, Guindy, Sriperumbudur)."
+          answer: "Yes. Aspire Info supplies practicing technical trainers for corporate teams, training institutes, and colleges across Bangalore (Whitefield, Electronic City, Koramangala) and Chennai (OMR, Guindy, Tambaram)."
         },
         {
-          question: "Can we request a custom trainer shortlist within 48-72 hours?",
-          answer: "Yes. Share your required tech stack, participant level, schedule, and delivery mode on our Hire Trainers page and receive vetted trainer profiles within 48 to 72 hours."
+          question: "How do we submit a trainer requirement?",
+          answer: "Submit your organization name, required technology, training duration, and preferred delivery mode on our Technical Trainer Services page."
         }
       ]}
-      primaryCta={{ label: "Hire Trainers Now", href: "/trainers" }}
-      secondaryCta={{ label: "Request Custom Enterprise Scope", href: "/contact" }}
+      primaryCta={{ label: "Request a Technical Trainer", href: "/trainers" }}
+      secondaryCta={{ label: "Explore College Training", href: "/college-training" }}
       schema={schema}
     />
   );

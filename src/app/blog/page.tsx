@@ -58,12 +58,12 @@ const regionalGuides = [
     },
     {
         title: "Training Vendors in Chennai & Bangalore",
-        desc: "Rapid 48-72h deployment of vetted IT corporate & campus trainers in OMR, Guindy, Whitefield & Koramangala.",
+        desc: "Subject-specific technical trainer deployment for corporate & campus training in OMR, Guindy, Whitefield & Koramangala.",
         href: "/training-vendors-chennai-bangalore"
     },
     {
         title: "Best Online Course in Coimbatore",
-        desc: "Job-oriented IT certification courses in MERN, Java, Python & SDET with interactive cloud IDE practice.",
+        desc: "Practical online technical programs in Java Full Stack, Python, MERN, AI & Generative AI.",
         href: "/best-online-course-coimbatore"
     }
 ];

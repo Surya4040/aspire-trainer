@@ -17,107 +17,40 @@ const inter = Inter({
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.aspireinfoedu.in"),
   title: {
-    default: "Aspire Info | Best Online Courses, Training Vendors & Web Application Development Across Tamil Nadu, Chennai, Coimbatore & Bangalore",
+    default: "Aspire Info | College Technical Training & Trainer Services",
     template: "%s | Aspire Info"
   },
-  description: "Aspire Info serves all of Tamil Nadu (Coimbatore, Chennai, Madurai, Trichy, Salem, Erode, Tiruppur, Vellore, Tirunelveli, Thanjavur & all 38 districts) and Bangalore with best online practical IT certification courses (MERN, Java, Python, SDET, AI/ML), on-demand college & corporate technical training vendors, custom Next.js application development, and search engine digital marketing.",
+  description:
+    "Aspire Info provides college-based technical training, Java Full Stack, AI, Generative AI, Python workshops and technical trainer services for educational institutions, along with application development and online courses.",
   keywords: [
-    // Best Online Courses Across Complete Tamil Nadu & India
-    ...ONLINE_COURSE_KEYWORDS_TN,
-
-    // Core Services Across All Major Tamil Nadu Cities & Districts
+    "college technical training",
+    "technical training for engineering colleges",
+    "java full stack training for colleges",
+    "ai and generative ai workshops",
+    "technical trainer services",
+    "technical trainers for colleges",
+    "industry-oriented student training",
+    "arts and science college technical training",
+    "30-hour and 40-hour college technical training",
+    "semester-based technical training",
+    "project-based learning for engineering students",
+    "faculty development programs technical",
+    "application development services",
+    "college and institutional websites",
+    ...ONLINE_COURSE_KEYWORDS_TN.slice(0, 12),
     ...buildDistrictKeywords([
+      "college technical training in",
       "training vendors in",
-      "application development in",
-      "best online course in",
-      "digital marketing in",
-      "seo company in"
+      "technical trainers in"
     ]),
-
-    // Primary Coimbatore & Local Search Intent Keywords
-    "training ventors in coimbatore",
-    "corporate training vendors in coimbatore",
-    "technical training vendors in coimbatore",
-    "college placement training vendors in coimbatore",
-    "engineering college placement trainers coimbatore",
-    "web application development in coimbatore",
-    "website development company in coimbatore",
-    "custom software development in coimbatore",
-    "software development company in gandhipuram coimbatore",
-    "web development in peelamedu saravanampatti coimbatore",
-    "digital marketing search engine",
-    "best seo services in coimbatore",
-    "search engine optimization coimbatore",
-    "google ads agency in coimbatore",
-    "local seo services coimbatore",
-    "hire technical trainers in coimbatore",
-    "technical faculty recruitment coimbatore",
-    "best it training institute in coimbatore with placement",
-    "react js next js development company coimbatore",
-
-    // Chennai Focused High-Intent Keywords
-    "corporate training vendors in chennai",
-    "technical training vendors in chennai",
-    "hire technical trainers in chennai",
-    "college placement trainers in chennai",
-    "engineering college placement bootcamps chennai",
-    "technical faculty staffing chennai",
-    "it corporate trainers in omr guindy chennai",
-    "web application development in chennai",
-    "website development company in chennai",
-    "custom software development company chennai",
-    "next js development company in chennai",
-    "react web app development chennai",
-    "software development company in omr guindy velachery chennai",
-    "digital marketing agency in chennai",
-    "best seo services in chennai",
-    "search engine optimization chennai",
-
-    // Bangalore / Bengaluru Focused High-Intent Keywords
-    "training vendors in bangalore",
-    "training vendors in bengaluru",
-    "corporate training vendors in bangalore",
-    "technical training vendors in bangalore",
-    "hire technical trainers in bangalore",
-    "corporate it trainers in bangalore",
-    "technical faculty staffing bangalore",
-    "engineering college placement trainers bangalore",
-    "placement bootcamp trainers whitefield koramangala electronic city",
-    "application development in bangalore",
-    "web application development in bangalore",
-    "application development in bengaluru",
-    "website development company in bangalore",
-    "custom software development company in bangalore",
-    "next js development company bangalore",
-    "react js development company bangalore",
-    "saas application development company bangalore",
-    "software development company in koramangala hsr layout whitefield electronic city",
-    "digital marketing in bangalore",
-    "digital marketing agency in bangalore",
-    "seo company in bangalore",
-    "best seo services in bangalore",
-    "search engine marketing agency bangalore",
-    "google ads agency bangalore",
-
-    // Complete Tamil Nadu Regional Authority
-    "training vendors in tamil nadu",
-    "corporate technical training vendors tamilnadu",
-    "engineering college placement bootcamps across tamil nadu",
-    "web application development agency tamil nadu",
-    "digital marketing agency tamil nadu",
-    "it training institute with placement tamil nadu",
-    "Aspire Info Tamil Nadu",
-    "Aspire Info Coimbatore",
-    "Aspire Info Chennai",
-    "Aspire Info Bangalore",
     "Aspire Info",
-    "Aspire Info Edu"
+    "Aspire Info Education"
   ],
   authors: [{ name: "Aspire Info", url: "https://www.aspireinfoedu.in" }],
   creator: "Aspire Info",
   publisher: "Aspire Info",
-  category: "technology",
-  classification: "Online IT Courses, Technical Training Vendors, Web Application Development, Digital Marketing",
+  category: "education & technology",
+  classification: "College Technical Training, Technical Trainer Services, Application Development, Online Courses",
   formatDetection: {
     email: true,
     telephone: true,
@@ -131,26 +64,28 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "Aspire Info | Best Online Courses, Training Vendors & Web Development Across Complete Tamil Nadu & Bangalore",
-    description: "Serving all 38 districts of Tamil Nadu (Coimbatore, Chennai, Madurai, Trichy, Salem, Erode, Tiruppur, Vellore, Tirunelveli) & Bangalore with live online IT courses, technical faculty staffing, Next.js app development, and SEO.",
+    title: "Aspire Info | College Technical Training & Trainer Services",
+    description:
+      "Aspire Info partners with engineering and arts & science colleges to deliver practical technical workshops, Java Full Stack, AI, Generative AI, Python training, trainer sourcing, custom applications, and online courses.",
     url: "https://www.aspireinfoedu.in",
     siteName: "Aspire Info",
     locale: "en_IN",
     type: "website",
     images: [
       {
-        url: "https://www.aspireinfoedu.in/logo.svg",
-        width: 1200,
-        height: 630,
-        alt: "Aspire Info - Online IT Courses, Training Vendors & App Development across Tamil Nadu & Bangalore",
+        url: "https://www.aspireinfoedu.in/icon-512x512.png",
+        width: 512,
+        height: 512,
+        alt: "Aspire Info - College Technical Training & Trainer Services",
       }
     ]
   },
   twitter: {
     card: "summary_large_image",
-    title: "Aspire Info | Online IT Courses, Training Vendors & Web App Development in Tamil Nadu & Bangalore",
-    description: "Best online practical IT courses, corporate & college technical trainers, and Next.js application development across Complete Tamil Nadu & Bangalore.",
-    images: ["https://www.aspireinfoedu.in/logo.svg"],
+    title: "Aspire Info | College Technical Training & Trainer Services",
+    description:
+      "Aspire Info provides college-based technical training, workshops, technical trainer services, application development, and online IT courses.",
+    images: ["https://www.aspireinfoedu.in/icon-512x512.png"],
   },
   icons: {
     icon: [
@@ -182,16 +117,17 @@ export const metadata: Metadata = {
     "geo.placename": "Tamil Nadu, Coimbatore, Chennai, Madurai, Trichy, Salem, Erode, Vellore, Tirunelveli, Bangalore",
     "geo.position": "11.0168;76.9558",
     "ICBM": "11.0168, 76.9558",
-    "DC.title": "Aspire Info - Best Online IT Courses, Training Vendors & Application Development Across Tamil Nadu & Bangalore",
+    "DC.title": "Aspire Info | College Technical Training & Trainer Services",
     "DC.creator": "Aspire Info",
-    "DC.description": "Premier online IT certification courses with browser Cloud IDE, technical training vendors, Next.js web application development, and SEO agency serving all 38 districts of Tamil Nadu, Bangalore, and pan-India.",
-    "DC.subject": "best online course in tamil nadu, best online course in coimbatore, best online course in chennai, online software courses madurai trichy salem erode tirunelveli vellore, training vendors tamil nadu, application development in coimbatore chennai bangalore, digital marketing search engine",
+    "DC.description":
+      "Aspire Info provides college-based technical training, Java Full Stack, AI, Generative AI, Python workshops, technical trainer services, application development, and online courses.",
+    "DC.subject":
+      "college technical training, technical training for engineering colleges, java full stack training for colleges, ai and generative ai workshops, technical trainer services, application development, online courses",
     "DC.publisher": "Aspire Info",
     "DC.language": "en-IN",
     "rating": "general",
     "target": "all",
-    "revisit-after": "2 days",
-    "coverage": "Complete Tamil Nadu (All 38 Districts), Chennai, Coimbatore, Madurai, Trichy, Salem, Tiruppur, Erode, Tirunelveli, Vellore, Thanjavur, Dindigul, Hosur, Nagercoil, Bangalore, Karnataka, South India, Pan-India",
+    "coverage": "Complete Tamil Nadu (All 38 Districts), Bangalore, South India, Pan-India",
     "distribution": "Global"
   }
 };
@@ -205,17 +141,10 @@ export default function RootLayout({
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": ["Organization", "LocalBusiness", "EducationalOrganization", "ProfessionalService"],
+        "@type": ["Organization", "EducationalOrganization", "ProfessionalService"],
         "@id": "https://www.aspireinfoedu.in/#organization",
         "name": "Aspire Info",
-        "alternateName": [
-          "Aspire Info Tamil Nadu",
-          "Aspire Info Coimbatore",
-          "Aspire Info Chennai",
-          "Aspire Info Bangalore",
-          "Aspire Info Education",
-          "Aspire Info Online Courses & Training Vendors"
-        ],
+        "alternateName": ["Aspire Info Education", "Aspire Info Training & Development"],
         "url": "https://www.aspireinfoedu.in",
         "logo": {
           "@type": "ImageObject",
@@ -224,74 +153,53 @@ export default function RootLayout({
           "height": 512
         },
         "image": "https://www.aspireinfoedu.in/icon-512x512.png",
-        "description": "Aspire Info is Tamil Nadu's premier provider of best online practical IT certification courses, technical training vendors for engineering colleges across all 38 Tamil Nadu districts, custom Next.js application development, and digital marketing SEO services.",
+        "description":
+          "Aspire Info is a technology training and development initiative focused on college-based technical training, technical trainer providing services, application development, and online technical courses.",
         "email": "aspireinfo.edu@gmail.com",
         "telephone": "+918220924040",
         "hasMap": "https://share.google/K2tk7WqErcGum90bn",
-        "maps": "https://share.google/K2tk7WqErcGum90bn",
-        "priceRange": "₹₹",
         "address": {
           "@type": "PostalAddress",
-          "streetAddress": "Coimbatore",
           "addressLocality": "Coimbatore",
           "addressRegion": "Tamil Nadu",
           "postalCode": "641001",
           "addressCountry": "IN"
         },
-        "geo": {
-          "@type": "GeoCoordinates",
-          "latitude": "11.0168",
-          "longitude": "76.9558"
-        },
-        "openingHoursSpecification": {
-          "@type": "OpeningHoursSpecification",
-          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-          "opens": "09:00",
-          "closes": "19:00"
-        },
         "areaServed": FULL_AREA_SERVED_SCHEMA,
-        "aggregateRating": {
-          "@type": "AggregateRating",
-          "ratingValue": "4.9",
-          "reviewCount": "148",
-          "bestRating": "5",
-          "worstRating": "1"
-        },
         "hasOfferCatalog": {
           "@type": "OfferCatalog",
-          "name": "Aspire Info Complete Tamil Nadu Online Courses & Services Catalog",
+          "name": "Aspire Info Institutional Services & Programs",
           "itemListElement": [
             {
               "@type": "Offer",
               "itemOffered": {
+                "@type": "Service",
+                "name": "College-Based Technical Training & Workshops",
+                "description": "Java Full Stack, AI, Generative AI, Web Development, Python programming, 30-hour & 40-hour programs, semester-based training, project-based learning, and FDPs for engineering and arts & science colleges."
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Technical Trainer Providing Services",
+                "description": "Subject-specific technical trainer sourcing and deployment for Java Full Stack, Python, Web Dev, MERN/MEAN, AI, Generative AI, and Software Testing across short-term and long-term online/offline engagements."
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Application Development Services",
+                "description": "Modern websites, web application development, custom software, college and institutional websites, business apps, and e-commerce applications."
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
                 "@type": "Course",
-                "name": "Best Online IT Certification Courses Across Complete Tamil Nadu & Bangalore",
-                "description": "Live instructor-led 3-month online courses in MERN Stack, Java Fullstack, Python Fullstack, SDET Automation, Playwright, and AI/ML with browser Cloud Practice IDE and placement support across all 38 districts of Tamil Nadu.",
-                "provider": { "@id": "https://www.aspireinfoedu.in/#organization" }
-              }
-            },
-            {
-              "@type": "Offer",
-              "itemOffered": {
-                "@type": "Service",
-                "name": "Technical Training Vendors Across Complete Tamil Nadu, Chennai & Bangalore",
-                "description": "On-demand subject matter experts and corporate training vendors for engineering college bootcamps and enterprise workforce upskilling across all Tamil Nadu districts, Bangalore, and pan-India."
-              }
-            },
-            {
-              "@type": "Offer",
-              "itemOffered": {
-                "@type": "Service",
-                "name": "Application Development & Modern Web Engineering in Tamil Nadu & Bangalore",
-                "description": "Custom Next.js, React, and full-stack web application development, corporate portals, and e-commerce stores for businesses across Coimbatore, Chennai, Madurai, Trichy, Salem, Bangalore, and India."
-              }
-            },
-            {
-              "@type": "Offer",
-              "itemOffered": {
-                "@type": "Service",
-                "name": "Digital Marketing & Search Engine Optimization (SEO) in Tamil Nadu & Bangalore",
-                "description": "Page-1 Google organic search engine ranking optimization, targeted Google Search Ads, and lead generation across Tamil Nadu, Bangalore, and pan-India."
+                "name": "Online Technical Courses",
+                "description": "Online courses in Java Full Stack, Python Full Stack, MERN Stack, Web Development, Artificial Intelligence, Generative AI, and Data Science."
               }
             }
           ]
@@ -302,7 +210,7 @@ export default function RootLayout({
         "@id": "https://www.aspireinfoedu.in/#website",
         "url": "https://www.aspireinfoedu.in",
         "name": "Aspire Info",
-        "description": "Best Online Courses, Training Vendors & Web Application Development across Complete Tamil Nadu, Chennai, Coimbatore & Bangalore",
+        "description": "College Technical Training & Trainer Services",
         "publisher": { "@id": "https://www.aspireinfoedu.in/#organization" },
         "inLanguage": "en-IN",
         "potentialAction": {
@@ -317,34 +225,34 @@ export default function RootLayout({
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Which is the best online IT course across Tamil Nadu for software jobs?",
+            "name": "What college technical training programs does Aspire Info provide?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Aspire Info offers job-oriented online courses accessible from anywhere across all 38 districts of Tamil Nadu (Coimbatore, Chennai, Madurai, Trichy, Salem, Erode, Tiruppur, Vellore, Tirunelveli, Thanjavur, Hosur, Nagercoil), covering MERN Stack, Java Fullstack, Python Fullstack, SDET Automation, Playwright, and AI/ML with browser Cloud IDE coding labs."
+              "text": "Aspire Info partners with engineering, arts and science colleges to deliver Java Full Stack Development, Artificial Intelligence, Generative AI, Web Development, and Python Programming through 1-day, 3-day, 5-day workshops, 30-hour & 40-hour skill programs, semester-based training, project-based learning, and FDPs."
             }
           },
           {
             "@type": "Question",
-            "name": "Who are the top technical training vendors across Tamil Nadu, Chennai, and Bangalore?",
+            "name": "Can Aspire Info provide subject-specific technical trainers to our institution or organization?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Aspire Info supplies verified technical trainers and placement bootcamp instructors across complete Tamil Nadu, Chennai (OMR, Guindy), and Bangalore (Whitefield, Koramangala, Electronic City) with rapid 48 to 72 hour faculty shortlisting."
+              "text": "Yes. Through our Technical Trainer Services, Aspire Info sources and deploys trainers for Java Full Stack, Python, Web Development, MERN & MEAN Stack, AI, Generative AI, and Software Testing for short-term and long-term online or offline engagements."
             }
           },
           {
             "@type": "Question",
-            "name": "Which company provides custom web application development in Coimbatore, Chennai, and Bangalore?",
+            "name": "Can college training syllabi and schedules be customized?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Aspire Info provides custom Next.js web application development, SaaS portals, e-commerce websites, and enterprise software across Coimbatore, Chennai, Madurai, Trichy, Salem, Bangalore, and pan-India with 95+ Google PageSpeed performance."
+              "text": "Yes. The final syllabus, duration, batch schedule, and delivery method (online or offline) can be customized according to each college's specific academic requirements."
             }
           },
           {
             "@type": "Question",
-            "name": "How does Aspire Info help businesses with digital marketing and search engines across Tamil Nadu?",
+            "name": "Does Aspire Info also build websites and offer online courses?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Aspire Info delivers technical SEO, Google Business Profile optimization, and ROI-focused Google Search Ads for companies across Coimbatore, Chennai, Madurai, Trichy, Salem, Tiruppur, Erode, and Bangalore."
+              "text": "Yes. Alongside our primary college training and trainer services, Aspire Info builds custom web applications and college/business websites, and offers online technical courses across Java Full Stack, Python Full Stack, MERN Stack, Web Development, AI, Generative AI, and Data Science."
             }
           }
         ]

@@ -31,8 +31,9 @@ export async function POST(request: Request) {
         }
 
         return NextResponse.json({ success: true, message: "Inquiry recorded successfully" });
-    } catch (err: any) {
+    } catch (err: unknown) {
+        const message = err instanceof Error ? err.message : "Internal server error";
         console.error("API error:", err);
-        return NextResponse.json({ success: false, error: err.message }, { status: 500 });
+        return NextResponse.json({ success: false, error: message }, { status: 500 });
     }
 }

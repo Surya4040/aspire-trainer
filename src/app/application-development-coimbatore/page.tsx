@@ -17,12 +17,12 @@ export const metadata: Metadata = {
   ],
   openGraph: {
     title: "Application Development in Coimbatore | Aspire Info",
-    description: "Custom web application development, SaaS platforms, and 95+ PageSpeed corporate portals in Coimbatore.",
+    description: "Custom web application development, SaaS platforms, and modern corporate portals in Coimbatore.",
     url: "https://www.aspireinfoedu.in/application-development-coimbatore",
     siteName: "Aspire Info",
     locale: "en_IN",
     type: "website",
-    images: [{ url: "https://www.aspireinfoedu.in/logo.svg", width: 1200, height: 630, alt: "Application Development in Coimbatore" }]
+    images: [{ url: "https://www.aspireinfoedu.in/icon-512x512.png", width: 512, height: 512, alt: "Application Development in Coimbatore" }]
   }
 };
 
@@ -76,8 +76,8 @@ export default function ApplicationDevelopmentCoimbatorePage() {
       subtitle="Bespoke Next.js web applications, SaaS portals, e-commerce platforms, and custom business software built for speed, security, and Page-1 search engine performance across Coimbatore."
       overviewTitle="Why Coimbatore Businesses Choose Aspire Info for Application Development"
       overviewParagraphs={[
-        "From industrial manufacturers and healthcare institutions in Peelamedu and Gandhipuram to fast-growing SaaS teams in Saravanampatti and RS Puram, organizations need fast, reliable software instead of sluggish website templates.",
-        "Aspire Info engineers clean Next.js, React, and Node.js applications with 95+ Google PageSpeed scores, technical on-page SEO architecture, automated inquiry funnels, and full cloud deployment."
+        "From industrial manufacturers and healthcare institutions in Peelamedu and Gandhipuram to growing tech teams in Saravanampatti and RS Puram, organizations need fast, reliable software instead of sluggish website templates.",
+        "Aspire Info engineers clean Next.js, React, and Node.js applications with fast mobile-first loading, technical on-page SEO architecture, automated inquiry funnels, and full cloud deployment."
       ]}
       serviceHighlights={[
         {
@@ -90,10 +90,10 @@ export default function ApplicationDevelopmentCoimbatorePage() {
           ]
         },
         {
-          title: "High-Speed Next.js Corporate Websites",
+          title: "Fast Next.js Corporate Websites",
           desc: "Clean, mobile-first business platforms designed to establish authority and convert local search visitors into inbound leads.",
           points: [
-            "95+ Google Core Web Vitals optimization",
+            "Google Core Web Vitals performance optimization",
             "Structured Schema.org & local SEO architecture",
             "Direct WhatsApp, CRM & inquiry automation"
           ]

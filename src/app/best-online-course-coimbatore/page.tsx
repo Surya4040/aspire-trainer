@@ -77,11 +77,11 @@ export default function BestOnlineCourseCoimbatorePage() {
       badge="Career Upskilling Tracks"
       h1Top="Best Online Course"
       h1Highlight="In Coimbatore."
-      subtitle="Master production software engineering with mentor-led 3-month cohorts in MERN Stack, Java Fullstack, Python, SDET Automation, and AI/ML—backed by browser cloud IDE labs and placement reviews."
-      overviewTitle="Hands-On Practical Training Built for Real Engineering Hiring"
+      subtitle="Build practical engineering capabilities across Java Full Stack, Python Full Stack, MERN Stack, Web Development, AI, Generative AI, and Data Science—with live online instruction and browser Cloud IDE labs."
+      overviewTitle="Hands-On Practical Training Built for Real Engineering Skills"
       overviewParagraphs={[
-        "Students and working professionals searching for the best online course in Coimbatore, Chennai, or Bangalore need far more than passive recorded lectures. Product engineering teams hire developers who can write clean code, debug APIs, and defend production system architecture.",
-        "At Aspire Info, every track teaches end-to-end engineering directly with experienced technical mentors, weekly code reviews, browser coding practice, and structured mock interviews."
+        "Students and learners searching for the best online course across Coimbatore, Chennai, Bangalore, and Tamil Nadu need far more than passive recorded videos. True technical readiness requires writing clean code, building APIs, and shipping structured projects.",
+        "At Aspire Info, every track teaches applied engineering through live coding sessions, browser practice labs, and real-time guided project reviews."
       ]}
       serviceHighlights={[
         {
@@ -112,12 +112,12 @@ export default function BestOnlineCourseCoimbatorePage() {
           ]
         },
         {
-          title: "Interactive Cloud Practice IDE & Placement Support",
-          desc: "Practice coding challenges seamlessly online with real-time feedback and interview mentorship.",
+          title: "Interactive Cloud Practice IDE & Guided Reviews",
+          desc: "Practice coding challenges seamlessly online with structured exercises and guided reviews.",
           points: [
             "Dedicated browser coding portal with JavaScript, Python & Java support",
-            "Resume restructuring tailored for ATS and tech recruiters",
-            "Mock technical and system-design interviews"
+            "Clean code structure and project architecture feedback",
+            "Mini-project guidance and live doubt resolution"
           ]
         }
       ]}

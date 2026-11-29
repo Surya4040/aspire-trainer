@@ -1,64 +1,57 @@
 "use client";
 import { useState } from 'react';
-import { TrendingUp, CheckCircle2, Send, ArrowRight, Search, BarChart3, Target, Sparkles } from 'lucide-react';
+import { CheckCircle2 } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 
 const services = [
     {
         title: "Search Engine Optimization (SEO)",
-        scope: "Organic Google Search Dominance",
+        scope: "Organic Search Visibility",
         badge: "Technical SEO",
-        desc: "Structured on-page technical optimization, keyword research, meta tags, Core Web Vitals audit, and local SEO setup to help your website rank on page 1 of Google search across pan-India.",
+        desc: "Structured on-page technical optimization, keyword research, meta tags, Core Web Vitals cleanup, and local SEO setup to strengthen search visibility.",
         features: [
             "Targeted keyword & competitor gap analysis",
             "Google Search Console & XML sitemap configuration",
-            "Local & district-level SEO alignment for regional reach",
-            "Core Web Vitals & mobile indexing speed fixes"
+            "Local & regional SEO alignment",
+            "Core Web Vitals & mobile indexing fixes"
         ]
     },
     {
         title: "Google Ads Management (PPC)",
-        scope: "High-Intent Commercial Leads",
+        scope: "Targeted Search Campaigns",
         badge: "Google Ads",
-        desc: "Campaign architecture and budget optimization across Google Search and Performance Max networks targeting clients actively searching for your services.",
+        desc: "Campaign setup and budget structuring across Google Search networks targeting prospective clients actively searching for your offerings.",
         features: [
-            "High-intent search ad copy & negative keyword hygiene",
-            "Conversion tracking & lead attribution funnels",
-            "Automated smart bidding strategy & ROAS optimization",
-            "Landing page conversion rate recommendations"
+            "Focused search ad copy & keyword hygiene",
+            "Conversion tracking & inquiry attribution",
+            "Budget & bid strategy adjustments",
+            "Landing page conversion recommendations"
         ]
     },
     {
         title: "Meta (Instagram & Facebook) Ads",
-        scope: "Social Lead Generation",
+        scope: "Social Audience Reach",
         badge: "Meta Ads",
-        desc: "Campaign creation focused on localized awareness and direct lead capture with targeted audience segmentation and creative ad setups.",
+        desc: "Campaign creation focused on regional awareness and direct lead capture with structured audience segmentation.",
         features: [
-            "Hyper-local demographic & interest audience targeting",
-            "High-converting visual copy and call-to-action testing",
-            "Meta Pixel integration & custom conversions",
-            "Instant lead form generation and CRM webhooks"
+            "Regional demographic & interest targeting",
+            "Structured visual copy and CTA testing",
+            "Meta Pixel integration & custom events",
+            "Lead form integration"
         ]
     },
     {
-        title: "Performance Analytics & Monthly Reporting",
-        scope: "Data Transparency & Growth Hygiene",
+        title: "Performance Analytics & Reporting",
+        scope: "Data Transparency",
         badge: "Analytics",
-        desc: "Clear monthly performance tracking of organic search positions, ad spend, cost-per-lead, and actionable next steps without vague marketing jargon.",
+        desc: "Clear periodic tracking of search positions, impressions, and campaign inquiry metrics without confusing jargon.",
         features: [
-            "Detailed monthly ranking & impression report",
-            "Ad spend vs verified lead acquisition metrics",
-            "Ongoing monthly strategy recommendations",
-            "Dedicated campaign manager communication"
+            "Clear search ranking & impression summary",
+            "Verified inquiry attribution review",
+            "Ongoing strategy recommendations",
+            "Direct point-of-contact coordination"
         ]
     }
-];
-
-const stats = [
-    { value: "4.8x", label: "Average Campaign ROAS" },
-    { value: "85%+", label: "Target Keywords on Page 1" },
-    { value: "50k+", label: "Verified Inquiries Generated" },
-    { value: "48h", label: "Campaign Launch Turnaround" }
 ];
 
 export default function DigitalMarketingPage() {
@@ -118,18 +111,8 @@ export default function DigitalMarketingPage() {
                         </span>
                     </h1>
                     <p className="text-lg text-slate-300/80 leading-relaxed font-light">
-                        We build and manage technical SEO strategies and performance ad campaigns on Google and Meta platforms engineered to capture high-intent inquiries.
+                        We build and manage technical SEO strategies and performance ad campaigns on Google and Meta platforms engineered to strengthen visibility and inquiries.
                     </p>
-                </div>
-
-                {/* Benchmark Stats */}
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-20">
-                    {stats.map((s, idx) => (
-                        <div key={idx} className="bg-brand-900/80 border border-white/10 rounded-2xl p-6 text-center backdrop-blur-md shadow-xl hover:border-accent-500/40 transition-colors">
-                            <div className="text-3xl sm:text-4xl font-black text-white tracking-tight mb-1">{s.value}</div>
-                            <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-slate-400">{s.label}</div>
-                        </div>
-                    ))}
                 </div>
 
                 {/* Services Grid */}

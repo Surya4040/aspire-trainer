@@ -20,11 +20,11 @@ export function Navbar() {
 
     const navLinks = [
         { name: 'Home', href: '/' },
-        { name: 'Hire Trainers', href: '/trainers' },
-        { name: 'Website Creation', href: '/web-services' },
-        { name: 'Digital Marketing', href: '/digital-marketing' },
-        { name: 'Courses', href: '/courses' },
-        { name: 'About', href: '/about' },
+        { name: 'About Aspire Info', href: '/about' },
+        { name: 'College Training', href: '/college-training', prominent: true },
+        { name: 'Trainer Services', href: '/trainers' },
+        { name: 'App Development', href: '/web-services' },
+        { name: 'Online Courses', href: '/courses' },
         { name: 'Contact', href: '/contact' },
     ];
 
@@ -32,16 +32,16 @@ export function Navbar() {
         <header className={`fixed top-0 left-0 w-full z-[100] transition-all duration-300 ${
             isScrolled 
                 ? 'bg-brand-950/95 backdrop-blur-md shadow-xl shadow-black/30 py-2.5 border-b border-white/10' 
-                : 'bg-brand-950/80 backdrop-blur-sm py-4 border-b border-white/10'
+                : 'bg-brand-950/85 backdrop-blur-sm py-3.5 border-b border-white/10'
         }`}>
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div className="flex justify-between items-center h-16">
-                    <div className="flex items-center">
-                        <Link href="/" className="flex items-center gap-3 group">
-                            <div className="w-10 h-10 bg-brand-900/90 rounded-xl shadow-md shadow-accent-500/20 flex items-center justify-center border border-white/10 group-hover:border-accent-500/50 transition-all p-1.5">
-                                <img src="/logo-mark.svg" alt="Aspire Logo" className="w-full h-full object-contain" />
+                <div className="flex justify-between items-center h-16 gap-3">
+                    <div className="flex items-center shrink-0">
+                        <Link href="/" className="flex items-center gap-2.5 group">
+                            <div className="w-10 h-10 bg-brand-900/90 rounded-xl shadow-md shadow-accent-500/20 flex items-center justify-center border border-white/10 group-hover:border-teal-400/50 transition-all p-1.5">
+                                <img src="/logo-mark.svg" alt="Aspire Info Logo" className="w-full h-full object-contain" />
                             </div>
-                            <div className="text-3xl font-black tracking-tighter">
+                            <div className="text-2xl xl:text-3xl font-black tracking-tighter">
                                 <span className="text-white">Aspire</span>
                                 <span className="text-accent-500">.</span>
                             </div>
@@ -49,14 +49,31 @@ export function Navbar() {
                     </div>
 
                     {/* Desktop Nav */}
-                    <nav className="hidden lg:flex space-x-6 items-center px-4 py-2">
+                    <nav aria-label="Primary Navigation" className="hidden lg:flex items-center space-x-3.5 xl:space-x-5">
                         {navLinks.map((link) => {
                             const isActive = pathname === link.href;
+                            if (link.prominent) {
+                                return (
+                                    <Link
+                                        key={link.name}
+                                        href={link.href}
+                                        className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] font-bold uppercase tracking-wider whitespace-nowrap transition-all duration-200 border ${
+                                            isActive
+                                                ? 'bg-teal-500/20 border-teal-400 text-white shadow-sm shadow-teal-500/30'
+                                                : 'bg-teal-500/10 border-teal-400/40 text-teal-300 hover:bg-teal-500/20 hover:text-white'
+                                        }`}
+                                    >
+                                        <span className="w-1.5 h-1.5 rounded-full bg-teal-400 animate-pulse" />
+                                        {link.name}
+                                    </Link>
+                                );
+                            }
+
                             return (
                                 <Link 
                                     key={link.name} 
                                     href={link.href} 
-                                    className={`text-xs font-bold uppercase tracking-widest transition-all duration-200 relative py-1 ${
+                                    className={`text-[11px] font-bold uppercase tracking-wider whitespace-nowrap transition-all duration-200 relative py-1 ${
                                         isActive 
                                             ? 'text-white' 
                                             : 'text-slate-300 hover:text-white'
@@ -64,17 +81,23 @@ export function Navbar() {
                                 >
                                     {link.name}
                                     {isActive && (
-                                        <span className="absolute bottom-0 left-0 w-full h-0.5 bg-accent-500 rounded-full" />
+                                        <span className="absolute bottom-0 left-0 w-full h-0.5 bg-teal-400 rounded-full" />
                                     )}
                                 </Link>
                             );
                         })}
                     </nav>
 
-                    <div className="hidden lg:flex items-center space-x-4">
+                    {/* Desktop CTA Buttons */}
+                    <div className="hidden lg:flex items-center gap-2.5 shrink-0">
+                        <Link href="/college-training#enquiry-form">
+                            <Button variant="secondary" className="px-4 py-2 text-[11px] uppercase tracking-wider whitespace-nowrap">
+                                Partner with Us
+                            </Button>
+                        </Link>
                         <Link href="/trainers">
-                            <Button variant="secondary" className="px-6 py-2.5 text-xs uppercase tracking-wider shadow-lg shadow-accent-500/30 hover:shadow-xl hover:shadow-accent-500/50">
-                                Hire a Trainer
+                            <Button variant="outline" className="px-3.5 py-2 text-[11px] uppercase tracking-wider bg-white/5 border-teal-400/40 text-teal-200 hover:bg-teal-500/15 hover:text-white whitespace-nowrap">
+                                Request a Trainer
                             </Button>
                         </Link>
                     </div>
@@ -99,24 +122,31 @@ export function Navbar() {
                         {navLinks.map((link) => {
                             const isActive = pathname === link.href;
                             return (
-                                <Link 
-                                    key={link.name} 
-                                    href={link.href} 
-                                    className={`block px-4 py-3 rounded-xl text-sm font-bold uppercase tracking-wider transition-colors ${
-                                        isActive
-                                            ? 'text-white bg-accent-500/15 border border-accent-500/30'
-                                            : 'text-slate-300 hover:text-white hover:bg-white/5'
-                                    }`}
+                                <Link
+                                    key={link.name}
+                                    href={link.href}
                                     onClick={() => setMobileMenuOpen(false)}
+                                    className={`block px-4 py-3 rounded-lg text-sm font-bold uppercase tracking-wider transition-colors ${
+                                        link.prominent
+                                            ? 'bg-teal-500/15 border border-teal-400/40 text-teal-300'
+                                            : isActive
+                                                ? 'bg-white/10 text-white border border-white/20'
+                                                : 'text-slate-300 hover:bg-white/5 hover:text-white'
+                                    }`}
                                 >
                                     {link.name}
                                 </Link>
                             );
                         })}
-                        <div className="px-4 pt-4 pb-2 border-t border-white/10 mt-4">
+                        <div className="pt-4 grid grid-cols-1 sm:grid-cols-2 gap-3 border-t border-white/10 mt-2">
+                            <Link href="/college-training#enquiry-form" onClick={() => setMobileMenuOpen(false)}>
+                                <Button variant="secondary" className="w-full py-3 text-xs uppercase tracking-wider">
+                                    Partner with Us
+                                </Button>
+                            </Link>
                             <Link href="/trainers" onClick={() => setMobileMenuOpen(false)}>
-                                <Button variant="secondary" className="w-full py-3 h-auto text-xs uppercase tracking-wider">
-                                    Hire a Trainer
+                                <Button variant="outline" className="w-full py-3 text-xs uppercase tracking-wider border-teal-400/40 text-teal-200">
+                                    Request a Trainer
                                 </Button>
                             </Link>
                         </div>

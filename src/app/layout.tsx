@@ -152,6 +152,20 @@ export const metadata: Metadata = {
     description: "Best online practical IT courses, corporate & college technical trainers, and Next.js application development across Complete Tamil Nadu & Bangalore.",
     images: ["https://www.aspireinfoedu.in/logo.svg"],
   },
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "16x16 32x32 48x48" },
+      { url: "/favicon-48x48.png", type: "image/png", sizes: "48x48" },
+      { url: "/favicon-96x96.png", type: "image/png", sizes: "96x96" },
+      { url: "/favicon-192x192.png", type: "image/png", sizes: "192x192" },
+      { url: "/icon-512x512.png", type: "image/png", sizes: "512x512" },
+      { url: "/icon.svg", type: "image/svg+xml" },
+    ],
+    shortcut: ["/favicon.ico"],
+    apple: [
+      { url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
+    ],
+  },
   robots: {
     index: true,
     follow: true,
@@ -203,8 +217,13 @@ export default function RootLayout({
           "Aspire Info Online Courses & Training Vendors"
         ],
         "url": "https://www.aspireinfoedu.in",
-        "logo": "https://www.aspireinfoedu.in/logo.svg",
-        "image": "https://www.aspireinfoedu.in/logo.svg",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.aspireinfoedu.in/icon-512x512.png",
+          "width": 512,
+          "height": 512
+        },
+        "image": "https://www.aspireinfoedu.in/icon-512x512.png",
         "description": "Aspire Info is Tamil Nadu's premier provider of best online practical IT certification courses, technical training vendors for engineering colleges across all 38 Tamil Nadu districts, custom Next.js application development, and digital marketing SEO services.",
         "email": "aspireinfo.edu@gmail.com",
         "telephone": "+918220924040",

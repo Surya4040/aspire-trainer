@@ -12,6 +12,8 @@ import {
     Globe
 } from 'lucide-react';
 import { CONTACT_INFO, getWhatsAppUrl } from '@/lib/constants';
+import { FormErrorAlert } from '@/components/ui/FormErrorAlert';
+import { submitInquiry } from '@/lib/submit-inquiry';
 
 const trainerSpecializations = [
     {
@@ -51,52 +53,50 @@ export default function TrainerServicesPage() {
     const [tab, setTab] = useState<'hire' | 'apply'>('hire');
     const [submitted, setSubmitted] = useState(false);
     const [submitting, setSubmitting] = useState(false);
+    const [submitError, setSubmitError] = useState<string | null>(null);
 
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
         setSubmitting(true);
+        setSubmitError(null);
         const form = e.currentTarget;
         const formData = new FormData(form);
 
-        try {
-            await fetch("/api/contact", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify(
-                    tab === 'hire'
-                        ? {
-                              type: "Technical Trainer Requirement",
-                              organization: formData.get('organization'),
-                              contactPerson: formData.get('contactPerson'),
-                              designation: formData.get('designation'),
-                              email: formData.get('email'),
-                              phone: formData.get('phone'),
-                              requiredTechnology: formData.get('requiredTechnology'),
-                              trainingDuration: formData.get('trainingDuration'),
-                              trainerRequirement: formData.get('trainerRequirement'),
-                              deliveryMode: formData.get('deliveryMode'),
-                              additionalDetails: formData.get('additionalDetails'),
-                              _subject: `Trainer Requirement: ${formData.get('organization')} - Aspire Info`,
-                          }
-                        : {
-                              type: "Technical Instructor Application",
-                              name: formData.get('name'),
-                              email: formData.get('email'),
-                              phone: formData.get('phone'),
-                              organization: formData.get('organization'),
-                              domain: formData.get('domain'),
-                              mode: formData.get('mode'),
-                              details: formData.get('details'),
-                              _subject: `Trainer Application: ${formData.get('name')} - Aspire Info`,
-                          }
-                ),
-            });
+        const result = await submitInquiry(
+            tab === 'hire'
+                ? {
+                      type: "Technical Trainer Requirement",
+                      organization: formData.get('organization'),
+                      contactPerson: formData.get('contactPerson'),
+                      designation: formData.get('designation'),
+                      email: formData.get('email'),
+                      phone: formData.get('phone'),
+                      requiredTechnology: formData.get('requiredTechnology'),
+                      trainingDuration: formData.get('trainingDuration'),
+                      trainerRequirement: formData.get('trainerRequirement'),
+                      deliveryMode: formData.get('deliveryMode'),
+                      additionalDetails: formData.get('additionalDetails'),
+                      _subject: `Trainer Requirement: ${formData.get('organization')} - Aspire Info`,
+                  }
+                : {
+                      type: "Technical Instructor Application",
+                      name: formData.get('name'),
+                      email: formData.get('email'),
+                      phone: formData.get('phone'),
+                      organization: formData.get('organization'),
+                      domain: formData.get('domain'),
+                      mode: formData.get('mode'),
+                      details: formData.get('details'),
+                      _subject: `Trainer Application: ${formData.get('name')} - Aspire Info`,
+                  }
+        );
+
+        setSubmitting(false);
+        if (result.ok) {
             setSubmitted(true);
             form.reset();
-        } catch {
-            setSubmitted(true);
-        } finally {
-            setSubmitting(false);
+        } else {
+            setSubmitError(result.error || "Unable to deliver email automatically.");
         }
     };
 
@@ -201,6 +201,12 @@ export default function TrainerServicesPage() {
                                 ? 'Provide your organization and technology requirements to request suitable technical trainer profiles.'
                                 : 'Share your primary stacks, teaching experience, and availability.'}
                         </p>
+
+                        {submitError && (
+                            <div className="mb-6">
+                                <FormErrorAlert error={submitError} channel="trainer-services" />
+                            </div>
+                        )}
 
                         {submitted ? (
                             <div className="bg-brand-950 border border-teal-400/40 rounded-xl p-8 text-center">

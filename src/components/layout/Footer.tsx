@@ -47,8 +47,11 @@ export function Footer() {
 
                     <div>
                         <h3 className="text-white font-bold text-sm mb-4 uppercase tracking-wider">Direct Contact</h3>
-                        <p className="text-xs sm:text-sm text-slate-400 mb-2">
+                        <p className="text-xs sm:text-sm text-slate-400 mb-1">
                             Email: <a href={`mailto:${CONTACT_INFO.email}`} className="text-slate-200 hover:text-teal-300 transition-colors">{CONTACT_INFO.email}</a>
+                        </p>
+                        <p className="text-xs sm:text-sm text-slate-400 mb-2">
+                            Alt Email: <a href={`mailto:${CONTACT_INFO.secondaryEmail}`} className="text-slate-200 hover:text-teal-300 transition-colors">{CONTACT_INFO.secondaryEmail}</a>
                         </p>
                         <p className="text-xs sm:text-sm text-slate-400 mb-5">
                             Phone: <a href={CONTACT_INFO.phoneHref} className="text-slate-200 hover:text-teal-300 transition-colors">{CONTACT_INFO.phoneDisplay}</a>

@@ -14,6 +14,8 @@ import { CollegeTrainingSection } from '@/components/sections/CollegeTrainingSec
 import { Features } from '@/components/sections/Features';
 import { COLLEGE_TRAINING_PROGRAMS, TRAINING_FORMATS } from '@/lib/programs';
 import { CONTACT_INFO, getWhatsAppUrl } from '@/lib/constants';
+import { FormErrorAlert } from '@/components/ui/FormErrorAlert';
+import { submitInquiry } from '@/lib/submit-inquiry';
 
 function CollegeTrainingEnquiryForm() {
     const searchParams = useSearchParams();
@@ -21,40 +23,38 @@ function CollegeTrainingEnquiryForm() {
     const [selectedProgram, setSelectedProgram] = useState(initialProgram);
     const [submitted, setSubmitted] = useState(false);
     const [submitting, setSubmitting] = useState(false);
+    const [submitError, setSubmitError] = useState<string | null>(null);
 
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
         setSubmitting(true);
+        setSubmitError(null);
         const form = e.currentTarget;
         const formData = new FormData(form);
 
-        try {
-            await fetch("/api/contact", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({
-                    type: "College Technical Training Partnership Enquiry",
-                    collegeName: formData.get("collegeName"),
-                    contactPerson: formData.get("contactPerson"),
-                    designation: formData.get("designation"),
-                    department: formData.get("department"),
-                    email: formData.get("email"),
-                    phone: formData.get("phone"),
-                    program: formData.get("program"),
-                    studentCount: formData.get("studentCount"),
-                    duration: formData.get("duration"),
-                    dates: formData.get("dates"),
-                    deliveryMode: formData.get("deliveryMode"),
-                    message: formData.get("message"),
-                    _subject: `College Training Enquiry: ${formData.get("collegeName")} - Aspire Info`,
-                }),
-            });
+        const result = await submitInquiry({
+            type: "College Technical Training Partnership Enquiry",
+            collegeName: formData.get("collegeName"),
+            contactPerson: formData.get("contactPerson"),
+            designation: formData.get("designation"),
+            department: formData.get("department"),
+            email: formData.get("email"),
+            phone: formData.get("phone"),
+            program: formData.get("program"),
+            studentCount: formData.get("studentCount"),
+            duration: formData.get("duration"),
+            dates: formData.get("dates"),
+            deliveryMode: formData.get("deliveryMode"),
+            message: formData.get("message"),
+            _subject: `College Training Enquiry: ${formData.get("collegeName")} - Aspire Info`,
+        });
+
+        setSubmitting(false);
+        if (result.ok) {
             setSubmitted(true);
             form.reset();
-        } catch {
-            setSubmitted(true);
-        } finally {
-            setSubmitting(false);
+        } else {
+            setSubmitError(result.error || "Unable to deliver email automatically.");
         }
     };
 
@@ -74,6 +74,12 @@ function CollegeTrainingEnquiryForm() {
                                 Share your department requirements, student count, and preferred schedule. Final syllabus, duration, and delivery mode will be customized to match your institution&apos;s academic calendar.
                             </p>
                         </div>
+
+                        {submitError && (
+                            <div className="mb-6">
+                                <FormErrorAlert error={submitError} channel="college-training" />
+                            </div>
+                        )}
 
                         {submitted ? (
                             <div className="bg-brand-950 border border-teal-400/40 rounded-xl p-8 text-center">

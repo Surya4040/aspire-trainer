@@ -12,6 +12,8 @@ import {
 } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { CONTACT_INFO, getWhatsAppUrl } from '@/lib/constants';
+import { FormErrorAlert } from '@/components/ui/FormErrorAlert';
+import { submitInquiry } from '@/lib/submit-inquiry';
 
 const services = [
     {
@@ -98,33 +100,31 @@ const packages = [
 export default function ApplicationDevelopmentPage() {
     const [submitted, setSubmitted] = useState(false);
     const [submitting, setSubmitting] = useState(false);
+    const [submitError, setSubmitError] = useState<string | null>(null);
 
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
         setSubmitting(true);
+        setSubmitError(null);
         const form = e.currentTarget;
         const formData = new FormData(form);
 
-        try {
-            await fetch("/api/contact", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({
-                    type: "Application Development Enquiry",
-                    name: formData.get('name'),
-                    email: formData.get('email'),
-                    phone: formData.get('phone'),
-                    projectType: formData.get('projectType'),
-                    details: formData.get('details'),
-                    _subject: `App Development Enquiry: ${formData.get('projectType')} - Aspire Info`
-                })
-            });
+        const result = await submitInquiry({
+            type: "Application Development Enquiry",
+            name: formData.get('name'),
+            email: formData.get('email'),
+            phone: formData.get('phone'),
+            projectType: formData.get('projectType'),
+            details: formData.get('details'),
+            _subject: `App Development Enquiry: ${formData.get('projectType')} - Aspire Info`
+        });
+
+        setSubmitting(false);
+        if (result.ok) {
             setSubmitted(true);
             form.reset();
-        } catch {
-            setSubmitted(true);
-        } finally {
-            setSubmitting(false);
+        } else {
+            setSubmitError(result.error || "Unable to deliver email automatically.");
         }
     };
 
@@ -272,6 +272,12 @@ export default function ApplicationDevelopmentPage() {
                             Share your website or software goals and our team will prepare a structured scope proposal.
                         </p>
                     </div>
+
+                    {submitError && (
+                        <div className="mb-6">
+                            <FormErrorAlert error={submitError} channel="app-development" />
+                        </div>
+                    )}
 
                     {submitted ? (
                         <div className="bg-brand-950 border border-teal-400/40 rounded-xl p-8 text-center">

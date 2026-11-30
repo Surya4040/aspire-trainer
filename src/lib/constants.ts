@@ -2,6 +2,8 @@ export const CONTACT_INFO = {
   brandName: "Aspire Info",
   domain: "https://www.aspireinfoedu.in",
   email: "aspireinfo.edu@gmail.com",
+  secondaryEmail: "surya@aspireinfoedu.in",
+  notificationRecipients: ["aspireinfo.edu@gmail.com", "surya@aspireinfoedu.in"],
   phoneDisplay: "+91 82209 24040",
   phoneHref: "tel:+918220924040",
   whatsappNumber: "918220924040",

@@ -2,6 +2,8 @@
 import { useState } from 'react';
 import { CheckCircle2 } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
+import { FormErrorAlert } from '@/components/ui/FormErrorAlert';
+import { submitInquiry } from '@/lib/submit-inquiry';
 
 const services = [
     {
@@ -57,35 +59,31 @@ const services = [
 export default function DigitalMarketingPage() {
     const [submitted, setSubmitted] = useState(false);
     const [submitting, setSubmitting] = useState(false);
+    const [submitError, setSubmitError] = useState<string | null>(null);
 
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
         setSubmitting(true);
+        setSubmitError(null);
         const form = e.currentTarget;
         const formData = new FormData(form);
 
-        try {
-            await fetch("/api/contact", {
-                method: "POST",
-                headers: {
-                    'Content-Type': 'application/json'
-                },
-                body: JSON.stringify({
-                    service: "Digital Marketing / SEO Inquiry",
-                    name: formData.get('name'),
-                    email: formData.get('email'),
-                    phone: formData.get('phone'),
-                    url: formData.get('url'),
-                    objective: formData.get('objective'),
-                    _subject: "Digital Marketing / SEO Consultation - Aspire Info"
-                })
-            });
+        const result = await submitInquiry({
+            service: "Digital Marketing / SEO Inquiry",
+            name: formData.get('name'),
+            email: formData.get('email'),
+            phone: formData.get('phone'),
+            url: formData.get('url'),
+            objective: formData.get('objective'),
+            _subject: "Digital Marketing / SEO Consultation - Aspire Info"
+        });
+
+        setSubmitting(false);
+        if (result.ok) {
             setSubmitted(true);
             form.reset();
-        } catch {
-            setSubmitted(true);
-        } finally {
-            setSubmitting(false);
+        } else {
+            setSubmitError(result.error || "Unable to deliver email automatically.");
         }
     };
 
@@ -160,6 +158,12 @@ export default function DigitalMarketingPage() {
                             Share your website and growth targets for an actionable audit of your organic search positions and ad opportunities.
                         </p>
                     </div>
+
+                    {submitError && (
+                        <div className="mb-6">
+                            <FormErrorAlert error={submitError} channel="general" />
+                        </div>
+                    )}
 
                     {submitted ? (
                         <div className="bg-brand-950 border border-accent-500/40 rounded-xl p-8 text-center">

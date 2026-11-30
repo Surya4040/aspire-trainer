@@ -2,40 +2,38 @@
 import { useState } from "react";
 import { Mail, Phone, MapPin, CheckCircle2, Globe, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/Button";
+import { FormErrorAlert } from "@/components/ui/FormErrorAlert";
 import { CONTACT_INFO, getWhatsAppUrl } from "@/lib/constants";
+import { submitInquiry } from "@/lib/submit-inquiry";
 
 export default function ContactPage() {
     const [submitted, setSubmitted] = useState(false);
     const [submitting, setSubmitting] = useState(false);
+    const [submitError, setSubmitError] = useState<string | null>(null);
 
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
         setSubmitting(true);
+        setSubmitError(null);
         const form = e.currentTarget;
         const formData = new FormData(form);
 
-        try {
-            await fetch("/api/contact", {
-                method: "POST",
-                headers: {
-                    'Content-Type': 'application/json'
-                },
-                body: JSON.stringify({
-                    name: formData.get('name'),
-                    phone: formData.get('phone'),
-                    email: formData.get('email'),
-                    service: formData.get('service'),
-                    organization: formData.get('organization'),
-                    message: formData.get('message'),
-                    _subject: `New Inquiry (${formData.get('service')}) - Aspire Info`
-                })
-            });
+        const result = await submitInquiry({
+            name: formData.get('name'),
+            phone: formData.get('phone'),
+            email: formData.get('email'),
+            service: formData.get('service'),
+            organization: formData.get('organization'),
+            message: formData.get('message'),
+            _subject: `New Inquiry (${formData.get('service')}) - Aspire Info`
+        });
+
+        setSubmitting(false);
+        if (result.ok) {
             setSubmitted(true);
             form.reset();
-        } catch {
-            setSubmitted(true);
-        } finally {
-            setSubmitting(false);
+        } else {
+            setSubmitError(result.error || "Unable to deliver email automatically.");
         }
     };
 
@@ -76,6 +74,12 @@ export default function ContactPage() {
                         <p className="text-xs text-slate-400 mb-6 font-light">
                             All fields marked with an asterisk (*) are required.
                         </p>
+
+                        {submitError && (
+                            <div className="mb-5">
+                                <FormErrorAlert error={submitError} />
+                            </div>
+                        )}
 
                         {submitted ? (
                             <div className="bg-brand-950 border border-teal-400/40 rounded-xl p-8 text-center">
@@ -211,8 +215,11 @@ export default function ContactPage() {
                                     </div>
                                     <div>
                                         <div className="text-xs font-mono uppercase text-slate-400">Email</div>
-                                        <a href={`mailto:${CONTACT_INFO.email}`} className="text-sm font-semibold text-white hover:text-teal-300 transition-colors">
+                                        <a href={`mailto:${CONTACT_INFO.email}`} className="text-sm font-semibold text-white hover:text-teal-300 transition-colors block">
                                             {CONTACT_INFO.email}
+                                        </a>
+                                        <a href={`mailto:${CONTACT_INFO.secondaryEmail}`} className="text-sm font-semibold text-slate-200 hover:text-teal-300 transition-colors block mt-0.5">
+                                            {CONTACT_INFO.secondaryEmail}
                                         </a>
                                     </div>
                                 </div>
